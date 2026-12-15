@@ -147,6 +147,16 @@ pub fn all(count_all: bool) -> Vec<Source> {
     }
     out.push(Source { provider: "grok".into(), name: "Grok".into(), enabled: on("grok"), locations: grok });
 
+    let count = count_all && on("freebuff");
+    let mut freebuff = Vec::new();
+    if let Some(r) = crate::freebuff::projects_root() {
+        freebuff.push(folder("Chats", &r, &["json"], count));
+    }
+    if let Some(b) = in_backup("freebuff/projects") {
+        freebuff.push(folder("Backup copy", &b, &["json"], count));
+    }
+    out.push(Source { provider: "freebuff".into(), name: "Freebuff".into(), enabled: on("freebuff"), locations: freebuff });
+
     let count = count_all && on("hermes");
     let found = crate::hermes::database_files();
     let databases = if found.is_empty() { crate::hermes::database_candidates().into_iter().take(1).collect() } else { found };
@@ -214,7 +224,7 @@ mod tests {
     fn every_tool_is_listed_and_only_listed_places_can_be_opened() {
         let all = all(false);
         let ids: Vec<&str> = all.iter().map(|s| s.provider.as_str()).collect();
-        assert_eq!(ids, ["claude", "codex", "cursor", "gemini", "opencode", "cline", "grok", "hermes", "antigravity", "imported"]);
+        assert_eq!(ids, ["claude", "codex", "cursor", "gemini", "opencode", "cline", "grok", "freebuff", "hermes", "antigravity", "imported"]);
         assert!(all.iter().all(|s| !s.locations.is_empty()), "each tool shows at least one place");
         assert!(open("C:\\Windows\\System32").is_err(), "an unlisted place is refused");
         assert!(open("/etc").is_err(), "an unlisted place is refused");

@@ -9,7 +9,7 @@
 Browse, search, organize, export, back up, and continue conversations created
 by the AI tools already installed on your Linux system.
 
-Claude Code · Codex · Cursor · Antigravity · Grok · Hermes Agent · Gemini CLI · OpenCode · Cline · imported web chats
+Claude Code · Codex · Cursor · Antigravity · Grok · Freebuff · Hermes Agent · Gemini CLI · OpenCode · Cline · imported web chats
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![Built with Tauri](https://img.shields.io/badge/built%20with-Tauri%202-24C8DB?style=flat-square)](https://tauri.app)
@@ -75,6 +75,7 @@ without requiring an account or sending chat content to a remote service.
 | Cursor | `~/.cursor` |
 | Antigravity | `~/.gemini/antigravity/conversation_summaries.db` (read-only) |
 | Grok | `~/.grok/sessions` |
+| Freebuff | `~/.config/manicode/projects` |
 | Hermes Agent | `~/.hermes/state.db` (read-only) |
 | Gemini CLI | `~/.gemini/tmp` |
 | OpenCode | `~/.local/share/opencode/opencode.db` |
@@ -139,11 +140,11 @@ Prebuilt x86_64 Linux packages are available from the
 
 ```bash
 # Debian or Ubuntu
-sudo apt install ./ChatVault_0.7.0_amd64.deb
+sudo apt install ./ChatVault_0.7.1_amd64.deb
 
 # Distribution-independent AppImage
-chmod +x ChatVault_0.7.0_amd64.AppImage
-./ChatVault_0.7.0_amd64.AppImage
+chmod +x ChatVault_0.7.1_amd64.AppImage
+./ChatVault_0.7.1_amd64.AppImage
 ```
 
 When building from source instead, run:

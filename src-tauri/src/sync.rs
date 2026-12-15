@@ -96,6 +96,7 @@ pub fn source_label(source: &str) -> &'static str {
         "cline" => "Cline",
         "opencode" => "OpenCode",
         "grok" => "Grok",
+        "freebuff" => "Freebuff",
         "hermes" => "Hermes Agent",
         "antigravity" => "Antigravity",
         "imported" => "Imported",
@@ -171,6 +172,11 @@ fn pairs(forward: bool) -> Vec<SyncPair> {
         }
         if on("grok") {
             maps.push(("grok", h.join(".grok").join("sessions"), b.join("grok").join("sessions"), 5));
+        }
+    }
+    if on("freebuff") {
+        if let Some(r) = crate::freebuff::projects_root() {
+            maps.push(("freebuff", r, b.join("freebuff").join("projects"), 0));
         }
     }
     if on("imported") {

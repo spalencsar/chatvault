@@ -4,6 +4,7 @@ import openai from "@fortawesome/fontawesome-free/svgs/brands/openai.svg?raw";
 import cube from "@fortawesome/fontawesome-free/svgs/solid/cube.svg?raw";
 import code from "@fortawesome/fontawesome-free/svgs/solid/code.svg?raw";
 import feather from "@fortawesome/fontawesome-free/svgs/solid/feather.svg?raw";
+import bolt from "@fortawesome/fontawesome-free/svgs/solid/bolt.svg?raw";
 import download from "@fortawesome/fontawesome-free/svgs/solid/download.svg?raw";
 
 const triangleOutline = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 21 20 3 20" /></svg>`;
@@ -22,6 +23,7 @@ const glyphs: Record<string, { svg: string; className?: string }> = {
   chatgpt: { svg: openai, className: "text-muted-foreground" },
   gemini: { svg: geminiSparkle, className: "text-muted-foreground" },
   grok: { svg: grokSvg, className: "text-muted-foreground" },
+  freebuff: { svg: bolt, className: "text-muted-foreground" },
 };
 
 /** The glyph for a source, or null when the provider keeps its own logo. */

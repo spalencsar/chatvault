@@ -142,7 +142,7 @@ export default function App() {
   setCustomAccountNames(accountNames);
   const [renamingAccount, setRenamingAccount] = useState<string | null>(null);
 
-  const [overview, setOverview] = useState<Record<Provider, Overview | null>>({ claude: null, codex: null, cursor: null, gemini: null, opencode: null, cline: null, grok: null, hermes: null, antigravity: null, imported: null });
+  const [overview, setOverview] = useState<Record<Provider, Overview | null>>({ claude: null, codex: null, cursor: null, gemini: null, opencode: null, cline: null, grok: null, freebuff: null, hermes: null, antigravity: null, imported: null });
   const [accountInfo, setAccountInfo] = useState<AccountInfo[]>([]);
   const account = provider === "all" ? "all" : accounts[provider] ?? "all";
   const [query, setQuery] = useState("");

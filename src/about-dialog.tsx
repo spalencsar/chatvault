@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { getVersion } from "@tauri-apps/api/app";
+import { useState } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { useAppVersion } from "@/lib/utils";
 import { invoke } from "@tauri-apps/api/core";
 import {
   ExternalLink,
@@ -81,12 +81,8 @@ const TERMS_SECTIONS = [
 ];
 
 export function AboutDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [version, setVersion] = useState("0.6.2");
+  const version = useAppVersion();
   const [tab, setTab] = useState<string>("about");
-
-  useEffect(() => {
-    getVersion().then(setVersion).catch(() => {});
-  }, []);
 
   const openDataDir = () => {
     invoke("open_folder", { path: "~/.local/share/chatvault" }).catch(() => {

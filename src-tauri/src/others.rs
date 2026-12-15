@@ -11,9 +11,9 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-pub const TOOLS: [&str; 7] = ["gemini", "opencode", "cline", "grok", "hermes", "antigravity", "imported"];
+pub const TOOLS: [&str; 8] = ["gemini", "opencode", "cline", "grok", "freebuff", "hermes", "antigravity", "imported"];
 /// For SQL `IN (...)` when the index rebuilds these tools together.
-pub const SQL_IN: &str = "'gemini','opencode','cline','grok','hermes','antigravity','imported'";
+pub const SQL_IN: &str = "'gemini','opencode','cline','grok','freebuff','hermes','antigravity','imported'";
 
 pub struct OtherChat {
     pub provider: &'static str,
@@ -571,6 +571,7 @@ pub fn scan() -> Vec<OtherChat> {
     scan_opencode(&mut out);
     scan_cline(&mut out);
     crate::grok::scan(&mut out);
+    crate::freebuff::scan(&mut out);
     crate::hermes::scan(&mut out);
     crate::antigravity::scan(&mut out);
     crate::imported::scan(&mut out);
@@ -592,7 +593,7 @@ pub fn fingerprint() -> i64 {
         wal.push("-wal");
         m = m.max(mtime(Path::new(&wal)));
     }
-    m.max(crate::grok::fingerprint()).max(crate::hermes::fingerprint()).max(crate::antigravity::fingerprint()).max(crate::imported::fingerprint())
+    m.max(crate::grok::fingerprint()).max(crate::freebuff::fingerprint()).max(crate::hermes::fingerprint()).max(crate::antigravity::fingerprint()).max(crate::imported::fingerprint())
 }
 
 pub fn read(path: &str) -> Result<Vec<Msg>, String> {
@@ -607,6 +608,9 @@ pub fn read(path: &str) -> Result<Vec<Msg>, String> {
     }
     if let Some(p) = path.strip_prefix("grok:") {
         return Ok(crate::grok::messages(Path::new(p)));
+    }
+    if let Some(p) = path.strip_prefix("freebuff:") {
+        return Ok(crate::freebuff::messages(Path::new(p)));
     }
     if path.starts_with("hermes-db:") {
         return crate::hermes::read(path);
@@ -641,6 +645,9 @@ pub fn deletable(path: &str) -> Option<PathBuf> {
     if path.starts_with("grok:") {
         return crate::grok::deletable(path);
     }
+    if path.starts_with("freebuff:") {
+        return crate::freebuff::deletable(path);
+    }
     if path.starts_with("imported:") {
         return crate::imported::deletable(path);
     }
@@ -664,6 +671,9 @@ pub fn real_file(path: &str) -> Option<PathBuf> {
     }
     if path.starts_with("grok:") {
         return crate::grok::real_file(path);
+    }
+    if path.starts_with("freebuff:") {
+        return crate::freebuff::real_file(path);
     }
     if path.starts_with("hermes-db:") {
         return crate::hermes::real_file(path);

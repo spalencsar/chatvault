@@ -11,7 +11,7 @@ import { ProviderLogo } from "@/claude-logo";
 import { sourceGlyph } from "@/source-icons";
 import { CORE_PROVIDERS, PROVIDERS, PROVIDER_SHORT, fmtSize, type Chat, type Provider } from "@/chat-actions";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
+import { cn, useAppVersion } from "@/lib/utils";
 import type { WorkspaceRow } from "@/nav-sidebar";
 import { AboutDialog } from "@/about-dialog";
 
@@ -88,6 +88,7 @@ export function OverviewPage({
 }) {
   const [recent, setRecent] = useState<Chat[] | null>(null);
   const [backup, setBackup] = useState<Backup | null>(null);
+  const appVersion = useAppVersion();
   const [stats, setStats] = useState<Stats | null>(null);
   const [activeTab, setActiveTab] = useState<"recent" | "starred">("recent");
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -458,7 +459,7 @@ export function OverviewPage({
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-6 text-[13px] text-muted-foreground dark:border-white/[0.06]">
             <div className="flex items-center gap-2">
               <span className="font-sans font-semibold text-foreground">ChatVault</span>
-              <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-mono font-medium text-foreground/80">v0.6.2</span>
+              <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-mono font-medium text-foreground/80">v{appVersion}</span>
               <span>·</span>
               <span>100% Local-first workspace</span>
             </div>

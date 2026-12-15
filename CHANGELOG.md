@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 - 2026-12-15
+
+### Added
+
+- **Freebuff CLI provider**: Added native support for [Freebuff](https://freebuff.com) conversations stored under `~/.config/manicode/projects/<project>/chats/<id>/`, including user prompts, assistant text, reasoning traces, tool calls with outputs, `ask-user` blocks, workspace resolution, search indexing, source settings, and backup/restore integration.
+
 ## 0.7.0 - 2026-11-19
 
 ### Added

@@ -2,6 +2,7 @@ mod antigravity;
 mod archive;
 mod backuploc;
 mod cursor;
+mod freebuff;
 mod cli;
 mod codex_db;
 mod grok;

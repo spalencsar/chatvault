@@ -234,6 +234,7 @@ export function ProviderLogo({ provider, className }: { provider: Provider; clas
   if (provider === "gemini") return <GeminiLogo className={className} />;
   if (provider === "opencode") return <OpenCodeLogo className={className} />;
   if (provider === "grok") return <GrokLogo className={className} />;
+  if (provider === "freebuff") return <HermesLogo className={className} />;
   if (provider === "hermes") return <HermesLogo className={className} />;
   if (provider === "antigravity") return <AntigravityLogo className={className} />;
   if (provider === "imported") return <ImportedLogo className={className} />;
